@@ -1,24 +1,26 @@
-"""One-Star Review, Written by the Cat.
+"""One-star review, written by the cat.
 
-Writes a single one-star review of the owner's work-from-home setup,
-in the voice of the house cat, to /output/entry.txt.
+Writes the cat's review of its owner's work-from-home setup to
+/output/entry.txt. Deterministic: no network, no clock, no randomness.
 
-Deterministic: no network, no clock, no randomness — the same review
-every run.
+The review is built from three grievances, one per clause, joined in
+order: the stolen chair, the occupied keyboard, and the forgotten dinner.
 """
 
 import os
 
-REVIEW = (
-    "One star: the chair is warm but never mine, the keyboard is my "
-    "bed now, and room service forgot dinner again."
-)
+# Three clauses of the cat's complaint, in reading order.
+OPENING = "One star: the chair is warm but never mine,"
+MIDDLE = "the keyboard is my bed now,"
+CLOSING = "and room service forgot dinner again."
+
+ENTRY = " ".join((OPENING, MIDDLE, CLOSING))
 
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
-        f.write(REVIEW)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(ENTRY)
 
 
 if __name__ == "__main__":
